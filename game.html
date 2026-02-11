@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plataforma 2D - Mundo 2 Evoluído</title>
+    <title>Invasão dos Quadrados</title>
     <style>
         /* CSS RESET E BASE */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,6 +25,52 @@
             border: 5px solid #fff; 
             box-shadow: 0 0 20px rgba(0,0,0,0.5); 
             display: block;
+        }
+
+        /* MENU INICIAL */
+        #mainMenu {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        #mainMenu h1 {
+            font-size: 60px;
+            color: #f1c40f;
+            text-shadow: 4px 4px #c0392b;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .play-button {
+            padding: 15px 40px;
+            font-size: 24px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 5px 0 #1e8449;
+        }
+
+        .play-button:hover {
+            background: #2ecc71;
+            transform: scale(1.1);
+        }
+
+        .play-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #1e8449;
         }
 
         .hud { 
@@ -73,7 +118,7 @@
             left: 0; 
             width: 100%; 
             height: 100%; 
-            background: rgba(0,0,0,0.85); 
+            background: rgba(0,0,0,0.8); 
             display: none; 
             flex-direction: column; 
             justify-content: center; 
@@ -95,46 +140,41 @@
         }
 
         #bossHealthContainer { 
-            position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
-            width: 400px; height: 20px; background: #444; border: 2px solid #fff;
-            display: none; z-index: 10;
+            position: absolute; 
+            top: 100px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            width: 500px; 
+            height: 25px; 
+            background: rgba(0,0,0,0.5); 
+            border: 2px solid #fff;
+            display: none; 
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
         }
-        #bossHealthBar { width: 100%; height: 100%; background: #e74c3c; }
-        #bossName { position: absolute; top: -22px; left: 0; font-size: 14px; color: white; }
-        body { margin: 0; background: #1a1a1a; display: flex; justify-content: center; align-items: center; height: 100vh; color: white; font-family: sans-serif; overflow: hidden; }
-        canvas { background: #34495e; border: 5px solid #fff; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
-        .hud { position: absolute; top: 20px; width: 800px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: bold; text-shadow: 1px 1px #000; pointer-events: none; }
-        .controls { pointer-events: auto; display: flex; gap: 10px; align-items: center; }
-        select, button { padding: 5px 10px; background: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 4px; }
-        #dashBarContainer { width: 100px; height: 15px; background: #555; border: 2px solid #fff; display: inline-block; vertical-align: middle; margin-left: 5px; }
-        #dashBar { width: 100%; height: 100%; background: #00d2d3; transition: width 0.1s linear; }
-        .hearts { color: #e74c3c; font-size: 24px; letter-spacing: 5px; }
-        #overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 10; pointer-events: auto; }
-        #overlay h1 { font-size: 50px; margin-bottom: 10px; }
-        .hint { font-size: 12px; color: #bdc3c7; margin-top: 5px; transition: color 0.5s; }
-        .power-unlocked { color: #3498db !important; font-weight: bold; }
-
-        /* ESTILO DO TUTORIAL */
-        #tutorialBox {
-            position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%);
-            background: rgba(0,0,0,0.7); padding: 15px 25px; border-radius: 10px;
-            border: 2px solid #3498db; text-align: center; pointer-events: none;
-            transition: opacity 0.5s; opacity: 0; z-index: 20;
+        #bossHealthBar { width: 100%; height: 100%; background: linear-gradient(90deg, #c0392b, #e74c3c); transition: width 0.3s ease-out; }
+        #bossName { 
+            position: absolute; 
+            top: -25px; 
+            left: 0; 
+            width: 100%;
+            text-align: center;
+            font-size: 16px; 
+            color: white; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-shadow: 2px 2px #000;
         }
-        #tutorialBox span { display: block; font-size: 18px; color: #fff; }
-        #tutorialBox small { color: #3498db; font-weight: bold; }
-
-        /* Estilo da Boss Bar */
-        #bossHealthContainer { 
-            position: absolute; top: 70px; left: 50%; transform: translateX(-50%);
-            width: 400px; height: 20px; background: #444; border: 2px solid #fff;
-            display: none; z-index: 5;
-        }
-        #bossHealthBar { width: 100%; height: 100%; background: #e74c3c; transition: width 0.2s; }
-        #bossName { position: absolute; top: -20px; left: 0; font-size: 14px; text-transform: uppercase; }
     </style>
 </head>
 <body>
+
+    <div id="mainMenu">
+        <h1>Invasão dos Quadrados</h1>
+        <button class="play-button" onclick="startGame()">JOGAR</button>
+        <p style="margin-top: 20px; color: #bdc3c7;">Use WASD para mover e Shift para Dash</p>
+    </div>
 
     <div class="hud">
         <div class="controls">
@@ -169,7 +209,7 @@
     </div>
 
     <div id="bossHealthContainer">
-        <div id="bossName">BOSS</div>
+        <div id="bossName">NOME DO BOSS</div>
         <div id="bossHealthBar"></div>
     </div>
     
@@ -184,6 +224,7 @@
         const canvas = document.getElementById("canvas");
         const ctx = canvas.getContext("2d");
         const overlay = document.getElementById("overlay");
+        const mainMenu = document.getElementById("mainMenu");
         const statusText = document.getElementById("statusText");
         const subText = document.getElementById("subText");
         const scoreElement = document.getElementById("score");
@@ -195,20 +236,15 @@
         const bossHealthContainer = document.getElementById("bossHealthContainer");
         const bossHealthBar = document.getElementById("bossHealthBar");
         const bossNameDisplay = document.getElementById("bossName");
-        
-        // Elementos do Tutorial
-        const tutorialBox = document.getElementById("tutorialBox");
-        const tutorialText = document.getElementById("tutorialText");
-        const tutorialKey = document.getElementById("tutorialKey");
 
         canvas.width = 800;
         canvas.height = 400;
 
+        let gameStarted = false; // NOVA VARIÁVEL DE CONTROLE
         let currentLevel = 0;
         let score = 0;
         let gameRunning = true;
-        let isPausedForAnimation = false;
-        let levelComplete = false;
+        let isPausedForAnimation = false; 
         const gravity = 0.6;
         const friction = 0.8;
         const keys = {};
@@ -218,7 +254,6 @@
         let dashTimer = 0; 
         let isDashing = false;
         let dashDuration = 0;
-        
         let explosionTimer = 0;
         let activeExplosion = null;
 
@@ -235,36 +270,6 @@
         let activeCoins = [];
         let particles = [];
         let currentLava = null;
-
-        // LÓGICA DO TUTORIAL
-        const tutorialSteps = [
-            { text: "Use W, A, D ou Setas para se mover e pular", key: "MOVIMENTAÇÃO", condition: () => true },
-            { text: "Pressione F ou J para ATIRAR nos inimigos", key: "ATAQUE", condition: () => player.x > 150 },
-            { text: "Pressione SHIFT ou K para usar o DASH", key: "VELOCIDADE", condition: () => player.x > 350 },
-            { text: "Colete todas as moedas para abrir o portal!", key: "OBJETIVO", condition: () => player.y < 200 }
-        ];
-        let currentTutorialStep = 0;
-
-        function updateTutorial() {
-            if (currentLevel !== 0) {
-                tutorialBox.style.opacity = "0";
-                return;
-            }
-
-            let step = tutorialSteps[currentTutorialStep];
-            if (step && step.condition()) {
-                tutorialBox.style.opacity = "1";
-                tutorialText.innerText = step.text;
-                tutorialKey.innerText = step.key;
-
-                // Passa para o próximo passo se o jogador avançar
-                if (currentTutorialStep === 0 && (keys["KeyD"] || keys["ArrowRight"])) {
-                    setTimeout(() => { if(currentTutorialStep === 0) currentTutorialStep = 1; }, 3000);
-                }
-                if (currentTutorialStep === 1 && player.x > 300) currentTutorialStep = 2;
-                if (currentTutorialStep === 2 && player.x > 500) currentTutorialStep = 3;
-            }
-        }
 
         const levels = [
             { // Fase 1
@@ -315,9 +320,16 @@
             }
         ];
 
-        function changeLevel(val) { loadLevel(parseInt(val)); }
+        function startGame() {
+            gameStarted = true;
+            mainMenu.style.display = "none";
+            loadLevel(0);
+        }
+
+        function changeLevel(val) { if(gameStarted) loadLevel(parseInt(val)); }
 
         function resetCurrentLevel() { 
+            if(!gameStarted) return;
             if (currentLevel < 4) loadLevel(0);
             else loadLevel(4); 
         }
@@ -329,12 +341,8 @@
             }
             currentLevel = index;
             levelSelect.value = currentLevel;
-            levelComplete = false;
             bossHealthContainer.style.display = "none";
             
-            // Reinicia tutorial se for a fase 0
-            if(index === 0) currentTutorialStep = 0;
-
             if (currentLevel >= 4) {
                 explosionHint.innerText = "EXPLOSÃO [E]";
                 explosionHint.classList.add("power-unlocked");
@@ -377,29 +385,9 @@
         }
 
         function triggerExplosion() {
-            if (currentLevel < 4) return;
-            if (explosionTimer > 0) return;
+            if (currentLevel < 4 || explosionTimer > 0) return;
             explosionTimer = 180;
             activeExplosion = { x: player.x + player.w/2, y: player.y + player.h/2, r: 10, maxR: 120, life: 30 };
-        }
-
-        function playUnlockAnimation() {
-            isPausedForAnimation = true;
-            statusText.innerText = "PODER DESBLOQUEADO!";
-            statusText.style.color = "#3498db";
-            subText.innerText = "Você agora pode usar EXPLOSÃO [E]";
-            overlay.style.display = "flex";
-            for(let i=0; i<60; i++) {
-                particles.push({ 
-                    x: player.x + player.w/2, y: player.y + player.h/2, 
-                    vx: (Math.random()-0.5)*15, vy: (Math.random()-0.5)*15, 
-                    size: Math.random()*8+4, color: "#3498db", life: 120 
-                });
-            }
-            setTimeout(() => {
-                isPausedForAnimation = false;
-                loadLevel(currentLevel + 1);
-            }, 3000);
         }
 
         function updateLivesUI() {
@@ -411,13 +399,19 @@
             if (player.invulnerable > 0 || isPausedForAnimation) return;
             player.lives--;
             updateLivesUI();
-            if (player.lives <= 0) showEndScreen("GAME OVER", "#e74c3c", "Checkpoint ativo! Pressione R.");
-            else { player.invulnerable = 60; player.vy = -8; }
+            if (player.lives <= 0) {
+                showEndScreen("GAME OVER", "#e74c3c", "A tela congelou! Pressione R.");
+            } else { 
+                player.invulnerable = 60; 
+                player.vy = -8; 
+            }
         }
 
         function instantDeath(r) { 
             if (isPausedForAnimation) return;
-            player.lives = 0; updateLivesUI(); showEndScreen("GAME OVER", "#e74c3c", r + " (Checkpoint Ativo)"); 
+            player.lives = 0; 
+            updateLivesUI(); 
+            showEndScreen("GAME OVER", "#e74c3c", r + " (Congelado)"); 
         }
 
         function createVictoryParticles(x, y, color = "gold") {
@@ -427,30 +421,33 @@
         }
 
         window.addEventListener("keydown", e => {
-            if (!gameRunning && e.code === "KeyR") resetCurrentLevel();
+            if (!gameStarted) return;
+            if (e.code === "KeyR") resetCurrentLevel();
             if (gameRunning && !isPausedForAnimation) {
                 if ((e.code === "KeyF" || e.code === "KeyJ") && !keys[e.code]) bullets.push({ x: player.x + player.w/2, y: player.y + player.h/2, vx: player.lastDir * 12, size: 6, life: 60 });
                 if ((e.code === "ShiftLeft" || e.code === "KeyK") && !keys[e.code]) {
                     if (dashTimer === 0) { isDashing = true; dashDuration = 10; dashTimer = DASH_COOLDOWN; player.invulnerable = 15; }
                 }
                 if ((e.code === "KeyE" || e.code === "KeyL") && !keys[e.code]) triggerExplosion();
-                if (e.code === "KeyR") resetCurrentLevel();
                 keys[e.code] = true;
             }
         });
         window.addEventListener("keyup", e => keys[e.code] = false);
 
         function showEndScreen(t, c, s = "Pressione R para reiniciar") {
-            gameRunning = false; statusText.innerText = t; statusText.style.color = c; subText.innerText = s; overlay.style.display = "flex";
+            isPausedForAnimation = true; 
+            statusText.innerText = t; 
+            statusText.style.color = c; 
+            subText.innerText = s; 
+            overlay.style.display = "flex";
         }
 
         function update() {
-            if (!gameRunning || isPausedForAnimation) {
+            if (!gameStarted) return;
+            if (isPausedForAnimation) {
                 particles.forEach((p, i) => { p.x += p.vx; p.y += p.vy; p.life--; if(p.life <= 0) particles.splice(i, 1); });
                 return;
             }
-
-            updateTutorial(); // Atualiza as mensagens de ajuda
 
             if (player.invulnerable > 0) player.invulnerable--;
             if (dashTimer > 0) {
@@ -462,12 +459,10 @@
             if (activeExplosion) {
                 activeExplosion.r += (activeExplosion.maxR - activeExplosion.r) * 0.15;
                 activeExplosion.life--;
-                
                 bossBullets = bossBullets.filter(b => {
                     let dx = b.x - activeExplosion.x; let dy = b.y - activeExplosion.y;
                     return Math.sqrt(dx*dx + dy*dy) > activeExplosion.r;
                 });
-
                 activeEnemies.forEach(en => {
                     let dx = (en.x + en.w/2) - activeExplosion.x;
                     let dy = (en.y + en.h/2) - activeExplosion.y;
@@ -475,7 +470,6 @@
                     if (dist < activeExplosion.r && activeExplosion.life % 5 === 0) {
                         en.hp -= 1.5;
                         if(en.isBoss) updateBossBar(en);
-                        createVictoryParticles(en.x + en.w/2, en.y + en.h/2, "#3498db");
                     }
                 });
                 if (activeExplosion.life <= 0) activeExplosion = null;
@@ -517,7 +511,6 @@
                                 createVictoryParticles(en.x+30, en.y+30); 
                                 activeCoins.push({x: en.x+20, y: en.y+20, collected: false}); 
                                 bossHealthContainer.style.display = "none";
-                                if (currentLevel === 3) playUnlockAnimation();
                             }
                             activeEnemies.splice(ei, 1);
                         }
@@ -550,10 +543,7 @@
                         en.vy += 1; en.y += en.vy;
                         if (en.y + en.h >= 380) { 
                             en.y = 380 - en.h; en.state = 'rest'; en.stateTimer = 0; en.vy = 0;
-                            createVictoryParticles(en.x + en.w/2, en.y + en.h, "orange");
-                            for(let i=0; i<8; i++) {
-                                bossBullets.push({x: en.x+en.w/2, y: en.y+en.h, vx: (i-4)*2, vy: -5, size: 12});
-                            }
+                            for(let i=0; i<8; i++) bossBullets.push({x: en.x+en.w/2, y: en.y+en.h, vx: (i-4)*2, vy: -5, size: 12});
                         }
                     } else if (en.state === 'rest') {
                         en.stateTimer++;
@@ -565,10 +555,7 @@
                     if (en.state === 'move') {
                         if (player.x < en.x) en.x -= en.speed; else en.x += en.speed;
                         en.cooldown++;
-                        if (en.cooldown > 100 && Math.random() < 0.02) { 
-                            en.state = 'charge'; en.stateTimer = 50;
-                            en.cooldown = 0;
-                        }
+                        if (en.cooldown > 100 && Math.random() < 0.02) { en.state = 'charge'; en.stateTimer = 50; en.cooldown = 0; }
                     } else if (en.state === 'charge') {
                         en.stateTimer--;
                         if (en.stateTimer <= 0) { 
@@ -595,8 +582,11 @@
                     c.collected = true; score++; scoreElement.innerText = score;
                     if (score >= parseInt(totalCoinsElement.innerText)) {
                         if(currentLevel === levels.length -1) showEndScreen("VITÓRIA!", "#f1c40f", "Mestre dos Mundos!");
-                        else if (currentLevel !== 3) {
-                            levelComplete = true; overlay.style.display = "flex"; statusText.innerText = "PRÓXIMA FASE"; setTimeout(()=>loadLevel(currentLevel+1), 1000); 
+                        else {
+                            isPausedForAnimation = true; 
+                            overlay.style.display = "flex"; 
+                            statusText.innerText = "FASE CONCLUÍDA!"; 
+                            setTimeout(()=>loadLevel(currentLevel+1), 1500); 
                         }
                     }
                 }
@@ -608,38 +598,31 @@
 
         function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            if (currentLava && currentLava.w > 0) { ctx.fillStyle = "#c0392b"; ctx.fillRect(currentLava.x, 390, currentLava.w, 10); }
-            activePlatforms.forEach(p => { ctx.fillStyle = (p.type === 1) ? "#3498db" : "#2ecc71"; ctx.fillRect(p.x, p.y, p.w, p.h); });
-            activeCoins.forEach(c => { if(!c.collected) { ctx.fillStyle = "#f1c40f"; ctx.beginPath(); ctx.arc(c.x, c.y, 8, 0, Math.PI*2); ctx.fill(); }});
             
-            activeEnemies.forEach(en => {
-                ctx.fillStyle = (en.isBoss) ? ((en.state === 'charge' || en.state === 'rest') ? "#9b59b6" : (en.type === 'flyBoss' ? "#f39c12" : "#c0392b")) : ((en.type === 'fly') ? "#f1c40f" : "#9b59b6");
-                ctx.fillRect(en.x, en.y, en.w, en.h);
-            });
-
-            ctx.fillStyle = "#e67e22"; bullets.forEach(b => ctx.fillRect(b.x, b.y, b.size, b.size));
-            ctx.fillStyle = "#e74c3c"; bossBullets.forEach(b => ctx.fillRect(b.x, b.y, b.size, b.size));
-            
-            if (activeExplosion) {
-                ctx.strokeStyle = `rgba(52, 152, 219, ${activeExplosion.life/30})`;
-                ctx.lineWidth = 5;
-                ctx.beginPath(); ctx.arc(activeExplosion.x, activeExplosion.y, activeExplosion.r, 0, Math.PI*2); ctx.stroke();
-                ctx.fillStyle = `rgba(52, 152, 219, 0.2)`;
-                ctx.fill();
+            if (gameStarted) {
+                if (currentLava && currentLava.w > 0) { ctx.fillStyle = "#c0392b"; ctx.fillRect(currentLava.x, 390, currentLava.w, 10); }
+                activePlatforms.forEach(p => { ctx.fillStyle = (p.type === 1) ? "#3498db" : "#2ecc71"; ctx.fillRect(p.x, p.y, p.w, p.h); });
+                activeCoins.forEach(c => { if(!c.collected) { ctx.fillStyle = "#f1c40f"; ctx.beginPath(); ctx.arc(c.x, c.y, 8, 0, Math.PI*2); ctx.fill(); }});
+                activeEnemies.forEach(en => {
+                    ctx.fillStyle = (en.isBoss) ? ((en.state === 'charge' || en.state === 'rest') ? "#9b59b6" : (en.type === 'flyBoss' ? "#f39c12" : "#c0392b")) : ((en.type === 'fly') ? "#f1c40f" : "#9b59b6");
+                    ctx.fillRect(en.x, en.y, en.w, en.h);
+                });
+                ctx.fillStyle = "#e67e22"; bullets.forEach(b => ctx.fillRect(b.x, b.y, b.size, b.size));
+                ctx.fillStyle = "#e74c3c"; bossBullets.forEach(b => ctx.fillRect(b.x, b.y, b.size, b.size));
+                if (activeExplosion) {
+                    ctx.strokeStyle = `rgba(52, 152, 219, ${activeExplosion.life/30})`;
+                    ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(activeExplosion.x, activeExplosion.y, activeExplosion.r, 0, Math.PI*2); ctx.stroke();
+                }
+                if (!(player.invulnerable > 0 && Math.floor(Date.now() / 50) % 2 === 0)) {
+                    ctx.fillStyle = isDashing ? "#00d2d3" : player.color; ctx.fillRect(player.x, player.y, player.w, player.h);
+                }
+                particles.forEach(p => { ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size); });
+                update();
             }
-
-            if (!(player.invulnerable > 0 && Math.floor(Date.now() / 50) % 2 === 0)) {
-                ctx.fillStyle = isDashing ? "#00d2d3" : player.color;
-                ctx.fillRect(player.x, player.y, player.w, player.h);
-            }
-
-            particles.forEach(p => { ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size); });
             
-            update();
             requestAnimationFrame(draw);
         }
 
-        loadLevel(0);
         draw();
     </script>
 </body>
