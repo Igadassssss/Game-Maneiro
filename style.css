@@ -1,0 +1,151 @@
+/* CSS MODERNO - ESTILO GAMER */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    margin: 0; 
+    background: radial-gradient(circle, #2c3e50 0%, #000000 100%); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+    color: white; 
+    font-family: 'Rajdhani', sans-serif; 
+    overflow: hidden; 
+}
+
+/* EFEITO NO CANVAS */
+canvas { 
+    background: linear-gradient(to bottom, #141e30, #243b55); 
+    border: 4px solid rgba(255, 255, 255, 0.1); 
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 210, 211, 0.3), inset 0 0 50px rgba(0,0,0,0.5); 
+    display: block;
+}
+
+/* HUD ESTILIZADA */
+.hud { 
+    position: absolute; 
+    top: 20px; 
+    width: 850px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px 25px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 5;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.controls { display: flex; gap: 15px; align-items: center; pointer-events: auto; }
+
+/* BOTÕES E SELECTS */
+select, button { 
+    padding: 8px 12px; 
+    background: rgba(52, 152, 219, 0.2); 
+    border: 1px solid #3498db; 
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: bold; 
+    cursor: pointer; 
+    border-radius: 6px; 
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+select option { background: #1a1a1a; color: white; }
+
+select:hover, button:hover { 
+    background: #3498db; 
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.6);
+    transform: translateY(-2px);
+}
+
+/* BARRAS DE ENERGIA (DASH E BOSS) */
+#dashBarContainer { 
+    width: 120px; 
+    height: 12px; 
+    background: rgba(0,0,0,0.5); 
+    border: 1px solid rgba(255,255,255,0.3); 
+    display: inline-block; 
+    vertical-align: middle; 
+    border-radius: 10px;
+    overflow: hidden;
+    margin-left: 10px;
+}
+
+#dashBar { 
+    width: 100%; 
+    height: 100%; 
+    background: linear-gradient(90deg, #00d2d3, #00f2fe); 
+    box-shadow: 0 0 10px #00d2d3;
+}
+
+.hearts { 
+    color: #ff4d4d; 
+    font-size: 26px; 
+    filter: drop-shadow(0 0 5px #ff4d4d);
+    letter-spacing: 5px; 
+}
+
+/* OVERLAY DE STATUS (GAME OVER / VITÓRIA) */
+#overlay { 
+    position: absolute; 
+    top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(0,0,0,0.9); 
+    display: none; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 100; 
+}
+
+#overlay h1 { 
+    font-family: 'Orbitron', sans-serif;
+    font-size: 60px; 
+    margin-bottom: 15px; 
+    text-shadow: 0 0 20px currentColor;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* TUTORIAL BOX */
+#tutorialBox {
+    position: absolute; bottom: 40px; 
+    background: rgba(0,0,0,0.8); 
+    padding: 20px 40px; 
+    border-radius: 50px;
+    border: 2px solid #3498db; 
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.4);
+    text-align: center;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+#bossHealthContainer { 
+    position: absolute; top: 110px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 15px; background: rgba(0,0,0,0.6); 
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; overflow: hidden;
+}
+
+#bossHealthBar { 
+    background: linear-gradient(90deg, #ff416c, #ff4b2b); 
+    box-shadow: 0 0 15px #ff416c;
+}
+
+.hint { font-size: 11px; color: #888; margin-top: 5px; }
+.power-unlocked { color: #00d2d3 !important; text-shadow: 0 0 5px #00d2d3; }
